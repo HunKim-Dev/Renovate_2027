@@ -40,8 +40,9 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
 .memo.has{border-style:solid;border-color:var(--line);color:var(--ink)}
 .strip{position:relative;margin-top:6px}
 .refs{--l:0px;--r:0px;display:flex;overflow-x:auto;gap:10px;padding-bottom:4px;-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
-.refs.prev{--l:56px}.refs.next{--r:56px}
-.strip button{position:absolute;top:30px;height:40px;min-width:40px;padding:0 12px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.refs.prev{--l:40px}.refs.next{--r:40px}
+.strip button{position:absolute;top:38px;height:24px;min-width:24px;padding:0 7px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:11px;line-height:1;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.strip button::after{content:"";position:absolute;inset:-10px} /* 보이는 크기보다 넓은 터치 영역 */
 .strip-p{left:-6px}.strip-n{right:-6px}
 .ref{flex:0 0 150px;margin:0;cursor:zoom-in}
 .ref img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block;background:var(--bg)}
