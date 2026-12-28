@@ -50,6 +50,11 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
 .lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:26px;line-height:1;cursor:pointer}
 .lb-x{top:16px;right:16px}.lb-p{left:12px;top:50%}.lb-n{right:12px;top:50%}
 .memo b{color:var(--sub);font-weight:700;display:block;margin-bottom:4px;font-size:12px;letter-spacing:.05em}
+.sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.sites a{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:var(--ink);text-decoration:none}
+.sites a:hover,.sites a:focus-visible{border-color:var(--accent)}
+.sites b{display:block;font-size:16px}
+.sites span{font-size:13px;color:var(--sub);overflow-wrap:anywhere}
 .note{font-size:12px;color:var(--sub)}
 .hero{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
 .hero h1{font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1.15}
@@ -116,7 +121,7 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
 <body>
 <div class="bar" id="bar"></div>
 <nav class="nav" id="nav"></nav>
-<div class="counter" id="counter">01 / 10</div>
+<div class="counter" id="counter">01 / 11</div>
 
 <!-- 1. 평면도 -->
 <section class="slide" id="s1">
@@ -135,10 +140,24 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
   </div>
 </section>
 
+<!-- 참고 사이트 -->
+<section class="slide" id="sites">
+  <div class="card full">
+    <div class="head"><h2>참고 사이트</h2><span class="no">02 · REFERENCE SITES</span></div>
+    <div class="sites">
+      <a href="https://contents.ohou.se/projects/212861" target="_blank" rel="noopener"><b>오늘의집 집들이 1</b><span>contents.ohou.se/projects/212861</span></a>
+      <a href="https://contents.ohou.se/projects/193389" target="_blank" rel="noopener"><b>오늘의집 집들이 2</b><span>contents.ohou.se/projects/193389</span></a>
+      <a href="https://contents.ohou.se/projects/181379" target="_blank" rel="noopener"><b>오늘의집 집들이 3</b><span>contents.ohou.se/projects/181379</span></a>
+      <a href="https://contents.ohou.se/projects/211074" target="_blank" rel="noopener"><b>오늘의집 집들이 4</b><span>contents.ohou.se/projects/211074</span></a>
+      <a href="https://contents.ohou.se/projects/211790" target="_blank" rel="noopener"><b>오늘의집 집들이 5</b><span>contents.ohou.se/projects/211790</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- 2. 현관 -->
 <section class="slide" id="s2">
   <div class="card">
-    <div class="head"><h2>현관</h2><span class="no">02 · ENTRANCE</span></div>
+    <div class="head"><h2>현관</h2><span class="no">03 · ENTRANCE</span></div>
     <div class="plan" data-plan="entry"></div>
     <div class="info">
       <div class="stats">
@@ -163,7 +182,7 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
 <!-- 3. 주방 -->
 <section class="slide" id="s3">
   <div class="card">
-    <div class="head"><h2>주방</h2><span class="no">03 · KITCHEN</span></div>
+    <div class="head"><h2>주방</h2><span class="no">04 · KITCHEN</span></div>
     <div class="plan" data-plan="kitchen"></div>
     <div class="info">
       <div class="stats">
@@ -189,7 +208,7 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
 <!-- 4. 다용도실 -->
 <section class="slide" id="s4">
   <div class="card">
-    <div class="head"><h2>다용도실</h2><span class="no">04 · UTILITY</span></div>
+    <div class="head"><h2>다용도실</h2><span class="no">05 · UTILITY</span></div>
     <div class="plan" data-plan="util"></div>
     <div class="info">
       <div class="stats">
@@ -213,7 +232,7 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
 <!-- 5. 화장실 -->
 <section class="slide" id="s5">
   <div class="card">
-    <div class="head"><h2>화장실</h2><span class="no">05 · BATHROOM</span></div>
+    <div class="head"><h2>화장실</h2><span class="no">06 · BATHROOM</span></div>
     <div class="plan" data-plan="bath"></div>
     <div class="info">
       <div class="stats">
@@ -237,7 +256,7 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
 <!-- 6. 작은방 -->
 <section class="slide" id="s6">
   <div class="card">
-    <div class="head"><h2>작은방</h2><span class="no">06 · ROOM</span></div>
+    <div class="head"><h2>작은방</h2><span class="no">07 · ROOM</span></div>
     <div class="plan" data-plan="small"></div>
     <div class="info">
       <div class="stats">
@@ -261,7 +280,7 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
 <!-- 6-2. 작은방 발코니 -->
 <section class="slide" id="s6b">
   <div class="card">
-    <div class="head"><h2>작은방 발코니</h2><span class="no">07 · ROOM BALCONY</span></div>
+    <div class="head"><h2>작은방 발코니</h2><span class="no">08 · ROOM BALCONY</span></div>
     <div class="plan" data-plan="balL"></div>
     <div class="info">
       <div class="stats">
@@ -286,7 +305,7 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
 <!-- 7. 거실 -->
 <section class="slide" id="s7">
   <div class="card">
-    <div class="head"><h2>거실</h2><span class="no">08 · LIVING</span></div>
+    <div class="head"><h2>거실</h2><span class="no">09 · LIVING</span></div>
     <div class="plan" data-plan="living"></div>
     <div class="info">
       <div class="stats">
@@ -310,7 +329,7 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
 <!-- 8. 발코니 -->
 <section class="slide" id="s8">
   <div class="card full">
-    <div class="head"><h2>베란다 (거실 발코니)</h2><span class="no">09 · BALCONY</span></div>
+    <div class="head"><h2>베란다 (거실 발코니)</h2><span class="no">10 · BALCONY</span></div>
     <div class="plan" data-plan="balcony"></div>
     <div class="two" style="grid-template-columns:1fr 1fr">
       <div class="box"><h3>현재 구성</h3><ul>
@@ -334,7 +353,7 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
 <!-- 9. 전기 -->
 <section class="slide" id="s9">
   <div class="card full">
-    <div class="head"><h2>전기 배선 · 콘센트 계획</h2><span class="no">10 · ELECTRIC</span></div>
+    <div class="head"><h2>전기 배선 · 콘센트 계획</h2><span class="no">11 · ELECTRIC</span></div>
     <div class="plan" data-plan="electric"></div>
     <div class="ed" id="ed">
       <div class="ed-row">

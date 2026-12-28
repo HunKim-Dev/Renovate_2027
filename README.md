@@ -3,7 +3,7 @@
 정적 사이트 — 빌드 없이 Vercel에 그대로 배포됩니다 (Framework Preset: Other).
 
 ```
-index.html          # 10장 슬라이드 (평면도, 공간별, 콘센트 계획)
+index.html          # 11장 슬라이드 (평면도, 참고 사이트, 공간별, 콘센트 계획)
 images/
   entry/            # 현관
   kitchen/          # 주방
