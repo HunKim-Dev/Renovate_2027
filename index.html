@@ -60,7 +60,7 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
 .hero{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
 .hero h1{font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1.15}
 .hero h1 small{display:block;font-size:14px;font-weight:700;color:var(--accent);letter-spacing:.14em;margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{flex:1 1 300px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .chip{background:var(--bg);border-radius:999px;padding:8px 14px;font-size:14px}
 .chip b{font-weight:900}
 .legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;color:#3F3C38}
@@ -112,6 +112,7 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
   .card{grid-template-columns:1fr;padding:22px 18px;gap:20px;border-radius:16px}
   .head h2{font-size:22px}
   .hero h1{font-size:28px}
+  .chips{justify-content:flex-start}
   .two{grid-template-columns:1fr}
   .nav{display:none}
   .plan{padding:6px}
@@ -139,6 +140,7 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
     <div class="hero">
       <h1><small>01 · FLOOR PLAN</small>인테리어 계획<br>전체 평면도</h1>
       <div class="chips">
+        <span class="chip">주공3단지퇴계1차아파트 <b>354동 1106호</b> (끝집)</span>
         <span class="chip">공급 <b>61㎡</b> (약 18.5평)</span>
         <span class="chip">전용 <b>42㎡</b> (약 12.7평)</span>
         <span class="chip">방 1 · 거실 1 · 욕실 1</span>
