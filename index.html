@@ -38,7 +38,11 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
 .box li::before{content:"";position:absolute;left:2px;top:.7em;width:5px;height:5px;border-radius:50%;background:#C9BFB1}
 .memo{border:1.5px dashed #D8CFC2;border-radius:12px;padding:12px 14px;font-size:13px;color:#A39A8E;min-height:76px}
 .memo.has{border-style:solid;border-color:var(--line);color:var(--ink)}
-.refs{display:flex;overflow-x:auto;gap:10px;margin-top:6px;padding-bottom:4px}
+.strip{position:relative;margin-top:6px}
+.refs{--l:0px;--r:0px;display:flex;overflow-x:auto;gap:10px;padding-bottom:4px;-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
+.refs.prev{--l:56px}.refs.next{--r:56px}
+.strip button{position:absolute;top:30px;height:40px;min-width:40px;padding:0 12px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.strip-p{left:-6px}.strip-n{right:-6px}
 .ref{flex:0 0 150px;margin:0;cursor:zoom-in}
 .ref img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block;background:var(--bg)}
 .ref figcaption{font-size:12px;color:#3F3C38;margin-top:4px;font-weight:500;line-height:1.4}
@@ -126,7 +130,7 @@ body{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;background:va
   .ref figcaption small{display:none}
   #s9 .plan svg{max-height:calc(100vh - 444px);max-height:calc(100svh - 444px)}
 }
-@media print{.refs{flex-wrap:wrap}.nav,.counter,.bar{display:none}.slide{page-break-after:always;min-height:auto}}
+@media print{.strip button{display:none}.refs{flex-wrap:wrap;-webkit-mask:none;mask:none}.nav,.counter,.bar{display:none}.slide{page-break-after:always;min-height:auto}}
 </style>
 </head>
 <body>
@@ -752,8 +756,20 @@ document.querySelectorAll('.memo[data-ref]').forEach(m=>{
   if(!list.length) return;
   const title = m.querySelector('b').textContent;
   m.classList.add('has');
-  m.innerHTML = `<b>${esc(title)} · ${list.length}장</b><div class="refs">` + list.map((r,i)=>
-    `<figure class="ref" data-i="${i}"><img src="${esc(r.src)}" alt="${esc(r.title||'')}" loading="lazy"><figcaption>${esc(r.title||'')}${r.note?`<small>${esc(r.note)}</small>`:''}</figcaption></figure>`).join('') + '</div>';
+  m.innerHTML = `<b>${esc(title)} · ${list.length}장</b><div class="strip"><div class="refs">` + list.map((r,i)=>
+    `<figure class="ref" data-i="${i}"><img src="${esc(r.src)}" alt="${esc(r.title||'')}" loading="lazy"><figcaption>${esc(r.title||'')}${r.note?`<small>${esc(r.note)}</small>`:''}</figcaption></figure>`).join('') + '</div><button class="strip-p" aria-label="이전 사진" hidden>‹</button><button class="strip-n" hidden></button></div>';
+  // 화면 밖에 남은 사진이 있을 때만 흐림 효과와 "+N ›" 버튼 표시
+  const row = m.querySelector('.refs'), prev = m.querySelector('.strip-p'), next = m.querySelector('.strip-n');
+  const sync = ()=>{
+    const end = row.getBoundingClientRect().right + 4;
+    const left = [...row.children].filter(f=>f.getBoundingClientRect().right > end).length;
+    prev.hidden = row.scrollLeft < 4; next.hidden = !left;
+    row.classList.toggle('prev', !prev.hidden); row.classList.toggle('next', !next.hidden);
+    next.textContent = `+${left} ›`; next.setAttribute('aria-label', `다음 사진, ${left}장 더 있음`);
+  };
+  const go = d=>row.scrollBy({left:d*Math.max(160, Math.floor(row.clientWidth/160)*160), behavior:'smooth'});
+  prev.addEventListener('click', ()=>go(-1)); next.addEventListener('click', ()=>go(1));
+  row.addEventListener('scroll', sync, {passive:true}); new ResizeObserver(sync).observe(row);
   m.addEventListener('click', e=>{ const f=e.target.closest('.ref'); if(f) openLB(list, +f.dataset.i); });
 });
 function openLB(list,i){ LB.list=list; LB.i=i; showLB(); $('lb').hidden=false; }
